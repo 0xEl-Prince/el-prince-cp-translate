@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <title>El-Prince CP Translate</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <img class="brand-icon" src="icons/icon48.png" alt="El-Prince" />
+      <div class="brand-meta">
+        <div class="brand-top">
+          <b>CP Translate</b>
+          <span class="prince-badge">EL-PRINCE</span>
+        </div>
+        <span>El-Prince Labs</span>
+      </div>
+      <div class="header-right">
+        <em id="ver">v2.3.0</em>
+        <span id="readycount" class="ready-pill">0 ready</span>
+      </div>
+    </header>
+
+    <section class="card smart">
+      <div class="sec-head">
+        <span class="ttl">Quick Connect</span>
+        <span id="detectbadge" class="detect-badge" hidden></span>
+      </div>
+
+      <div class="field">
+        <label class="mini-ttl" for="smartkey">Paste Key</label>
+        <div class="row">
+          <input id="smartkey" type="password" placeholder="API key..." spellcheck="false" />
+          <button id="reveal2" class="ico-btn" title="Show / Hide">👁</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="mini-ttl" for="smartbase">Base URL</label>
+        <input id="smartbase" spellcheck="false" placeholder="Optional (custom / localhost)" />
+      </div>
+
+      <button id="smartgo" class="primary">Connect</button>
+      <p class="hint" id="smartout" hidden></p>
+    </section>
+
+    <section class="card">
+      <div class="sec-head">
+        <span class="ttl">Providers</span>
+        <span class="sub-hint">Multi-provider</span>
+      </div>
+
+      <div class="providers" id="providers"></div>
+
+      <div class="active-box">
+        <div class="active-head">
+          <b id="activeLabel">Google Gemini</b>
+          <a id="getkey" class="link" target="_blank" rel="noreferrer">Get Key ↗</a>
+        </div>
+
+        <div class="field">
+          <label class="mini-ttl" for="key">API Key</label>
+          <div class="row">
+            <input id="key" type="password" placeholder="Paste key..." spellcheck="false" />
+            <button id="reveal" class="ico-btn" title="Show / Hide">👁</button>
+            <button id="delkey" class="ico-btn danger" title="Clear key">✕</button>
+          </div>
+        </div>
+
+        <div class="field" id="basewrap" hidden>
+          <label class="mini-ttl" for="base">Base URL</label>
+          <input id="base" spellcheck="false" placeholder="https://api.example.com/v1" />
+        </div>
+
+        <div class="field">
+          <label class="mini-ttl" for="model">Model</label>
+          <div class="row">
+            <input id="model" list="models" spellcheck="false" placeholder="Auto" />
+            <button id="fetchmodels" class="ghost sm">Fetch</button>
+            <button id="test" class="ghost sm accent">Test</button>
+          </div>
+          <datalist id="models"></datalist>
+        </div>
+
+        <p class="hint" id="testout" hidden></p>
+      </div>
+    </section>
+
+    <section class="card prefs">
+      <div class="field">
+        <label class="mini-ttl" for="style">Translation Style</label>
+        <select id="style">
+          <option value="msa">Modern Arabic (MSA)</option>
+          <option value="eg">Egyptian Arabic</option>
+          <option value="brief">Concise Arabic</option>
+        </select>
+      </div>
+
+      <label class="switchrow">
+        <span>Auto Failover</span>
+        <input id="failover" type="checkbox" class="toggle" />
+      </label>
+
+      <label class="switchrow">
+        <span>Auto Translate</span>
+        <input id="auto" type="checkbox" class="toggle" />
+      </label>
+
+      <label class="switchrow">
+        <span>Push Page</span>
+        <input id="push" type="checkbox" class="toggle" />
+      </label>
+    </section>
+
+    <section class="card cache-row">
+      <div class="cache-meta">
+        <b id="cachecount">0</b>
+        <span>saved ∞</span>
+      </div>
+      <div class="row">
+        <button id="exportbtn" class="ghost sm" title="Export settings + all saved translations">Backup</button>
+        <button id="importbtn" class="ghost sm" title="Restore settings + saved translations">Restore</button>
+        <input id="importfile" type="file" accept=".json,application/json" hidden />
+        <button id="clear" class="ghost sm danger-text">Clear</button>
+      </div>
+    </section>
+
+    <footer>
+      <p class="kbd">
+        <span><kbd>Alt</kbd>+<kbd>T</kbd> Panel</span>
+        <span>·</span>
+        <span><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> Translate</span>
+      </p>
+    </footer>
+
+    <div id="saved" class="saved">Saved</div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

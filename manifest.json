@@ -1,0 +1,97 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "114",
+  "name": "El-Prince CP Translate",
+  "short_name": "El-Prince CP",
+  "version": "2.3.0",
+  "author": "El-Prince Labs",
+  "description": "Instant Arabic translator for Codeforces, AtCoder, LeetCode, CSES & VJudge.",
+  "permissions": ["storage", "unlimitedStorage"],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.groq.com/*",
+    "https://openrouter.ai/*",
+    "https://api.openai.com/*",
+    "https://api.deepseek.com/*",
+    "https://api.anthropic.com/*",
+    "https://api.cerebras.ai/*",
+    "https://api.mistral.ai/*",
+    "https://api.x.ai/*",
+    "https://integrate.api.nvidia.com/*",
+    "https://models.inference.ai.azure.com/*",
+    "https://agentrouter.org/*",
+    "https://api.agentrouter.org/*",
+    "https://api.justwoker.icu/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "El-Prince CP Translate",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "toggle-panel": {
+      "suggested_key": { "default": "Alt+T" },
+      "description": "Toggle translation panel"
+    },
+    "translate-now": {
+      "suggested_key": { "default": "Alt+Shift+T" },
+      "description": "Translate current problem"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://codeforces.com/*",
+        "https://*.codeforces.com/*",
+        "https://codeforc.es/*",
+        "https://atcoder.jp/*",
+        "https://leetcode.com/*",
+        "https://leetcode.cn/*",
+        "https://cses.fi/*",
+        "https://*.cses.fi/*",
+        "https://vjudge.net/*",
+        "https://*.vjudge.net/*"
+      ],
+      "js": ["content/extract.js", "content/panel.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/icon32.png", "icons/icon48.png"],
+      "matches": [
+        "https://codeforces.com/*",
+        "https://*.codeforces.com/*",
+        "https://codeforc.es/*",
+        "https://atcoder.jp/*",
+        "https://leetcode.com/*",
+        "https://leetcode.cn/*",
+        "https://cses.fi/*",
+        "https://*.cses.fi/*",
+        "https://vjudge.net/*",
+        "https://*.vjudge.net/*"
+      ]
+    }
+  ]
+}
